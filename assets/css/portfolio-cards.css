@@ -110,7 +110,7 @@ body.dark-theme .portfolio__content:hover {
   background-color: hsla(var(--hue-color), 60%, 99%, 0.98);
   backdrop-filter: blur(20px);
   -webkit-backdrop-filter: blur(20px);
-  border: 1px solid rgba(255, 255, 255, 0.6);
+  border: none;
   padding: 3.5rem 1.5rem 1.5rem 1.5rem;
   border-radius: 1rem;
   width: 90%;
@@ -118,6 +118,8 @@ body.dark-theme .portfolio__content:hover {
   position: relative;
   max-height: 90vh;
   overflow-y: auto;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
 
   /* Initial state: zoomed out slightly and dropped down */
   transform: scale(0.9) translateY(20px);
@@ -128,7 +130,7 @@ body.dark-theme .portfolio__content:hover {
 
 /* Custom Scrollbar for Modal to match global scroller */
 .portfolio__modal-content::-webkit-scrollbar {
-  width: .4rem;
+  width: 0;
 }
 
 .portfolio__modal-content::-webkit-scrollbar-track {
@@ -139,6 +141,14 @@ body.dark-theme .portfolio__content:hover {
   background-color: transparent;
   border-radius: .5rem;
   transition: background-color 0.5s ease;
+}
+
+.portfolio__modal-content.is-scrolling {
+  scrollbar-width: thin;
+}
+
+.portfolio__modal-content.is-scrolling::-webkit-scrollbar {
+  width: .4rem;
 }
 
 .portfolio__modal-content.is-scrolling::-webkit-scrollbar-thumb {
@@ -266,5 +276,5 @@ body.dark-theme .portfolio__content:hover {
 /* Dark Theme Modal Glass */
 body.dark-theme .portfolio__modal-content {
   background-color: hsla(var(--hue-color), 28%, 18%, 0.9);
-  border: 1px solid rgba(255, 255, 255, 0.1);
+  border: none;
 }

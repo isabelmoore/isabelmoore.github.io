@@ -244,6 +244,10 @@ const portfolioModalClose = document.querySelector('.portfolio__modal-close');
 const portfolioItems = document.querySelectorAll('.portfolio__content');
 
 if (portfolioModal) {
+    document.body.appendChild(portfolioModal);
+}
+
+if (portfolioModal) {
     // Handle scrollbar visibility on scroll
     let scrollTimeout;
     let silentScroll = false;
@@ -263,6 +267,7 @@ if (portfolioModal) {
         portfolioModalClose.addEventListener('click', () => {
             portfolioModal.classList.remove('active-portfolio-modal');
             document.body.style.overflow = 'auto'; // Re-enable body scroll
+            document.body.style.paddingRight = '';
         });
     }
 
@@ -285,6 +290,7 @@ if (portfolioModal) {
             setTimeout(() => { silentScroll = false; }, 50);
 
             portfolioModal.classList.add('active-portfolio-modal');
+            document.body.style.paddingRight = (window.innerWidth - document.documentElement.clientWidth) + 'px';
             document.body.style.overflow = 'hidden'; // Lock body scroll
         });
     });
@@ -294,6 +300,7 @@ if (portfolioModal) {
         if (e.target === portfolioModal) {
             portfolioModal.classList.remove('active-portfolio-modal');
             document.body.style.overflow = 'auto'; // Re-enable body scroll
+            document.body.style.paddingRight = '';
         }
     });
 }
